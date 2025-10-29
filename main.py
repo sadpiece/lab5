@@ -1,38 +1,109 @@
-nomery = {"Prikhodko": "+38033620350010",
-            "Kropyvnytskyi": "+38011467044811",
-            "Romanenko": "+38053094916898",
-            "Derizemlya": "+3801323021338",
-            "Zhuk":"+38023043222562",
-            "Kuryanov": "+3800173846270",
-            "Dubovets": "+38031726476940",
-            "Stroganov": "+380724515698",
-            "Nikolaenko": "+3801156096502",
-            "Dron": "+380514527074"}
+def Print(man):
+    for i in man:
+        print(i, " - ", man[i])
 
-ch1 = input("номер кого ви шукаєте?:")
-trig1 = 0
-for i in nomery:
-    if i.lower() == ch1.lower() and nomery[i]:
-        print(i, " - ", nomery[i])
-        trig1 = 1
-        break
-if trig1 == 0:
-    print("у людини ", ch1,"немає номера або її не знайдено")
+def add(man, key, nom):
+    for kluch, nomer in man.items():
+        if nomer == nom:
+            print("Номер", nom, "вже належить", kluch)
+            return
 
-ch2 = input("бажаєте знайти інформацію про людину за її номером(y/n):")
+    if key in man:
+        print(f"Прізвище {key} вже існує в словнику:")
+        print(f"{key} - {man[key]}")
+        print("1 - Додати як нову людину (перезаписати)")
+        print("2 - Скасувати додавання")
+        try:
+            choice = int(input("Оберіть дію: "))
+            if choice == 1:
+                man[key] = nom
+                print(f"Додано {key}")
+            else:
+                print("Додавання скасовано")
+        except:
+            print("Некоректний ввід, додавання скасовано")
+    else:
+        man[key] = nom
+        print("Добавлено", key)
 
-if ch2.lower() == "y":
-    nomer = (input("введіть номер телефону:"))
-    trig2 = 0
-    for i in nomery:
-        if nomer == nomery[i]:
-            print("Даний номер належить", i)
-            trig2 = 1
+def Del(man, key):
+    if key in man:
+        del man[key]
+        print("Видалено", key)
+    else:
+        print("такого не знайдено")
+
+def print_sort(man):
+    man = {k: man[k] for k in sorted(man)}
+    print("Відсортований словник: ")
+    for i in man:
+        print(i, " - ", man[i])
+
+def find_priz(man, priz):
+    if priz in man:
+        print(priz, " - ", man[priz])
+    else:
+        print("у людини", priz, "немає номера або її не знайдено")
+
+def find_nom(man, nom):
+    found = False
+    for key, value in man.items():
+        if value == nom:
+            print(key, " - ", value)
+            found = True
+    if not found:
+        print("Немає інформації про людину з номером", nom)
+
+
+nomery = {
+    "Prikhodko": "+38033620350010",
+    "Kropyvnytskyi": "+38011467044811",
+    "Romanenko": "+38053094916898",
+    "Derizemlya": "+3801323021338",
+    "Zhuk": "+38023043222562",
+    "Kuryanov": "+3800173846270",
+    "Dubovets": "+38031726476940",
+    "Stroganov": "+380724515698",
+    "Nikolaenko": "+3801156096502",
+    "Dron": "+380514527074"
+}
+
+while True:
+    print("щоб вивести весь словник натисніть 1 ")
+    print("щоб додати запис до словника натисніть 2 ")
+    print("щоб видалити запис з словника натисніть 3 ")
+    print("щоб вивести відсортований словник натисніть 4 ")
+    print("щоб знайти людину за прізвищем у словнику натисніть 5 ")
+    print("щоб знайти людину за телефоном у словнику натисніть 6 ")
+    print("щоб вийти натисніть 0 ")
+
+    try:
+        ch = int(input("Оберіть дію: "))
+    except:
+        print("Некоректно введені дані")
+        continue
+
+    match ch:
+        case 1:
+            Print(nomery)
+        case 2:
+            key = input("введіть прізвище: ")
+            nom = input("введіть номер: ")
+            add(nomery, key, nom)
+        case 3:
+            key = input("введіть прізвище: ")
+            Del(nomery, key)
+        case 4:
+            print_sort(nomery)
+        case 5:
+            key = input("введіть прізвище: ")
+            find_priz(nomery, key)
+        case 6:
+            nom = input("введіть номер: ")
+            find_nom(nomery, nom)
+        case 0:
             break
-    if trig2  == 0:
-        print("Немає інформації про людину з номером ", nomer)
-elif ch2.lower() == "n" :
-    print("ok")
-else:
-    print("некоректний ввід")
+        case _:
+            print("команда не розпізнана")
+
 
