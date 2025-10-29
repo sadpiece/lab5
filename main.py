@@ -2,7 +2,17 @@ def Print(man):
     for i in man:
         print(i, " - ", man[i])
 
+
 def add(man, key, nom):
+    if any(char.isdigit() for char in key):
+        print("Помилка: Прізвище не може містити цифри")
+        return
+
+
+    if any(char.isalpha() for char in nom):
+        print("Помилка: Номер не може містити букви")
+        return
+
     for kluch, nomer in man.items():
         if nomer == nom:
             print("Номер", nom, "вже належить", kluch)
@@ -26,6 +36,7 @@ def add(man, key, nom):
         man[key] = nom
         print("Добавлено", key)
 
+
 def Del(man, key):
     if key in man:
         del man[key]
@@ -33,17 +44,20 @@ def Del(man, key):
     else:
         print("такого не знайдено")
 
+
 def print_sort(man):
     man = {k: man[k] for k in sorted(man)}
     print("Відсортований словник: ")
     for i in man:
         print(i, " - ", man[i])
 
+
 def find_priz(man, priz):
     if priz in man:
         print(priz, " - ", man[priz])
     else:
         print("у людини", priz, "немає номера або її не знайдено")
+
 
 def find_nom(man, nom):
     found = False
